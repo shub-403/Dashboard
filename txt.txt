@@ -1,0 +1,171 @@
+<main class="main-page flexbox">
+        <!-- Side Nav START -->
+        <section class="side-nav flexbox">
+            <div class="top-logo">
+                <div class="logo">
+                    <img src="../assets/logo.png" alt="logo">
+                </div>
+                <div class="side-links">
+                    <h1>MAIN MENU</h1>
+                    <ul class="flexbox">
+                        <li><a href="#"><i class="ri-home-5-line"></i>Dashboard</a></li>
+                        <li><a href="#"><i class="ri-bar-chart-box-line"></i>Analytics</a></li>
+                        <li><a href="#"><i class="ri-wallet-line"></i>Wallet</a></li>
+                        <li><a href="#"><i class="ri-exchange-funds-line"></i>Transactions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="addTransaction">+Add Transaction</button>
+        </section>
+        <!-- Side Nav End -->
+
+        <!-- Main Content Section START -->
+        <section class="main-content-section">
+            <div class="top flexbox">
+                <h1>Welcome back, Guest</h1>
+                <button><i class="ri-logout-box-line"></i>Logout</button>
+            </div>
+
+            <div class="main-content-box flexbox">
+                <div class="main-left">
+                    <div class="money-card-box flexbox">
+                        <div class="box-1 box">
+                            <div class="box-top flexbox">
+                                <h2>Total Balance</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1>$100</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-up-long-line"></i>
+                                        <span>+6.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-2 box">
+                            <div class="box-top flexbox">
+                                <h2>Income</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1>$500</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-down-long-line"></i>
+                                        <span>-8.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-3 box">
+                            <div class="box-top flexbox">
+                                <h2>Expense</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1>$300</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-up-long-line"></i>
+                                        <span>+9.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-chart">
+                        <div>
+                            <canvas id="myChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="activities">
+                        <div class="activity-top flexbox">
+                            <h2>Recent Activities</h2>
+                            <div class="accesibility flexbox">
+                                <div class="search">
+                                    <i class="ri-search-line"></i>
+                                    <input type="search" placeholder="Search">
+                                </div>
+                                <div class="filter-box">
+                                    <select name="filter" id="filter">
+                                        <option value="all" selected>All</option>
+                                        <option value="income">Income</option>
+                                        <option value="expense">Expense</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="activity-heads flexbox">
+                            <div>
+                                <input id="active" type="checkbox">
+                                <label for="active">Activity</label>
+                            </div>
+                            <span>Date</span>
+                            <span>Time</span>
+                            <span>Price</span>
+                            <span>Status</span>
+                        </div>
+
+                        <div class="activities-list ">
+                            <div class="activity-one flexbox">
+                                <div>
+                                    <input type="checkbox" id="activity-1">
+                                    <span>Software License</span>
+                                </div>
+                                <span>29 Apr, 2026</span>
+                                <span>04:50 PM</span>
+                                <span>$1,500</span>
+                                <span><span class="dot"></span> <span class="complete">Completed</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-right">
+                    <div class="card-container">
+                        <h1 class="card-heading">Your Card</h1>
+                        <div class="credit-card">
+                            <img src="../assets/card.png" alt="">
+                        </div>
+                        
+                        <div class="total-balance">
+                            <p>Total Balance</p>
+                            <h2>$300,980</h2>
+                        </div>
+                    </div>
+
+                    <div class="prefrence">
+                        <h1>Prefrence</h1>
+                        <div class="darkmode flexbox">
+                            <h2>Dark Mode</h2>
+                            <label class="switch lightSwitch" for="darkThemeToggle">
+                                <input type="checkbox" id="darkThemeToggle">
+                                <span class="slider">
+                            
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Main Content Section END -->
+    </main>
+    <!-- Script File -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart.js"></script>
+    <script src="../script.js"></script>

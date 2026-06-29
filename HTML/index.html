@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/favicon_png.svg" type="image/x-icon">
+    <title>SpendWise</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.min.js"
+        integrity="sha512-n/G+dROKbKL3GVngGWmWfwK0yPctjZQM752diVYnXZtD/48agpUKLIn0xDQL9ydZ91x6BiOmTIFwWjjFi2kEFg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+    <div class="transaction-popup">
+        <div class="transaction-box">
+            <div class="transaction-top flexbox">
+                <h1>Add Transaction</h1>
+                <i class="ri-close-line close"></i>
+            </div>
+            <form class="popUp-form flexbox">
+                <label for="type">Type:</label>
+                <select name="type" id="type">
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+                <label for="description">Description:</label>
+                <input required id="description" name="description" type="text" placeholder="e.g. Amazon, Salary Coffee">
+                <div class="amount-date flexbox">
+                    <div>
+                        <label for="amount">Amount:</label>
+                        <input id="amount" name="amount" type="number" placeholder="Enter Amount" required>
+                    </div>
+                    <div>
+                        <label for="date">Date:</label>
+                        <input required id="date" name="date" type="date">
+                    </div>
+                </div>
+                <label for="category">Category</label>
+                <select name="category" id="category" required>
+                    <option value="Select a category" selected disabled>Select a category</option>
+                    <option value="food">Food & Dining</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="recharge">Recharge & Bills</option>
+                    <option value="petrol">Petrol & Auto</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="salary">Salary</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <button type="submit" class="save-transaction effect">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+    <main class="main-page flexbox">
+        <!-- Side Nav START -->
+        <section class="side-nav flexbox">
+            <div class="top-logo">
+                <div class="logo">
+                    <img src="../assets/logo.png" alt="logo">
+                </div>
+                <div class="side-links">
+                    <h1>MAIN MENU</h1>
+                    <ul class="flexbox">
+                        <li class="dashboard-btn"><a href="#"><i class="ri-home-5-line"></i>Dashboard</a></li>
+                        <li><a href="#"><i class="ri-bar-chart-box-line"></i>Analytics</a></li>
+                        <li><a href="#"><i class="ri-wallet-line"></i>Wallet</a></li>
+                        <li><a href="#"><i class="ri-exchange-funds-line"></i>Transactions</a></li>
+                        <li class="settings-btn"><a href="#"><i class="ri-settings-3-line"></i>Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <button class="addTransaction effect">+Add Transaction</button>
+        </section>
+        <!-- Side Nav End -->
+
+        <!-- Main Content Section START -->
+        <section class="main-content-section">
+            <div class="top flexbox">
+                <h1 id="welcome-name">Welcome back, Guest</h1>
+                <div class="top-actions flexbox">
+                    <span id="user-name-label" class="user-name-label">User</span>
+                    <button class="effect"><i class="ri-logout-box-line"></i>Logout</button>
+                </div>
+            </div>
+
+             <div class="main-content-box flexbox">
+                <div class="main-left">
+                    <div class="money-card-box flexbox">
+                        <div class="box-1 box">
+                            <div class="box-top flexbox">
+                                <h2>Total Balance</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1 id="total-balance-value">$0</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-up-long-line"></i>
+                                        <span>+6.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-2 box">
+                            <div class="box-top flexbox">
+                                <h2>Income</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1 id="income-value">$0</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-down-long-line"></i>
+                                        <span>-8.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-3 box">
+                            <div class="box-top flexbox">
+                                <h2>Expense</h2>
+                                <i class="ri-more-fill"></i>
+                            </div>
+                            <div class="money-box">
+                                <div class="money-count flexbox">
+                                    <h1 id="expense-value">$0</h1>
+                                    <div class="money-growth">
+                                        <i class="ri-arrow-right-up-long-line"></i>
+                                        <span>+9.1%</span>
+                                    </div>
+                                </div>
+                                <div class="durations">
+                                    <p>vs last month</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="flow-chart">
+                        <div>
+                            <canvas id="myChart"></canvas>
+                        </div>
+                    </div>
+    
+                    <div class="activities">
+                        <div class="activity-top flexbox">
+                            <h2>Recent Activities</h2>
+                            <div class="accesibility flexbox">
+                                <div class="search">
+                                    <i class="ri-search-line"></i>
+                                    <input id="activity-search" type="search" placeholder="Search">
+                                </div>
+                                <div class="filter-box">
+                                    <select name="filter" id="filter">
+                                        <option value="all" selected>All</option>
+                                        <option value="income">Income</option>
+                                        <option value="expense">Expense</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="activity-heads flexbox">
+                            <div>
+                                <input id="active" type="checkbox">
+                                <label for="active">Activity</label>
+                            </div>
+                            <span>Date</span>
+                            <span>Time</span>
+                            <span>Price</span>
+                            <span>Status</span>
+                        </div>
+    
+                        <div class="activities-list" id="activity-list"></div>
+                    </div>
+                </div>
+                <div class="main-right">
+                    <div class="card-container">
+                        <h1 class="card-heading">Your Card</h1>
+                        <div class="credit-card">
+                            <img src="../assets/card.png" alt="">
+                        </div>
+    
+                        <div class="total-balance">
+                            <p>Total Balance</p>
+                            <h2>$300,980</h2>
+                        </div>
+                    </div>
+    
+                    <div class="prefrence">
+                        <h1>Prefrence</h1>
+                        <div class="darkmode flexbox">
+                            <h2>Dark Mode</h2>
+                            <label class="switch lightSwitch" for="darkThemeToggle">
+                                <input type="checkbox" id="darkThemeToggle">
+                                <span class="slider">
+    
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+            <!-- Settings Section START -->
+            <div class="settings">
+                <div class="settings-heading">
+                    <h1>Settings</h1>
+                    <p>Manage your profile and app.</p>
+                </div>
+
+                <div class="settings-main">
+                    <div class="settings-main-head">
+                        <h1>Profile Details</h1>
+                    </div>
+                    <form class="settings-form ">
+                        <div class="settings-form-inputs flexbox">
+                            <div>
+                                <label for="name">Full Name:</label>
+                                <input id="name" name="name" type="text" placeholder="Edit Your Name">
+                            </div>
+                            <div>
+                                <label for="currency">Primary Currency:</label>
+                                <select name="currency" id="currency">
+                                    <option value="usd">USD ($)</option>
+                                    <option value="eur">EUR (€)</option>
+                                    <option value="gbp">GBR (£)</option>
+                                    <option value="inr">INR (₹)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="effect">Save Changes</button>
+                    </form>
+
+                </div>
+            </div>
+            <!-- Settings Section END -->
+        </section>
+        <!-- Main Content Section END -->
+    </main>
+    <!-- Script File -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="chart.js"></script>
+    <script src="../script.js"></script>
+</body>
+
+</html>
